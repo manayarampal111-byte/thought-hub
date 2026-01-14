@@ -1,2 +1,45 @@
+Edited index.html and style.css to improve blog layout:
+- Updated header and input styling
+- Added spacing and better font for readability
+- Adjusted blog post container appearance
 # Auto detect text files and perform LF normalization
 * text=auto
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Blog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>My Blogging Platform</h1>
+
+<input id="title" placeholder="Blog Title">
+<textarea id="content" placeholder="Write your blog here..."></textarea>
+<button onclick="addBlog()">Post</button>
+
+<div id="blogs"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+input, textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+}
+function addBlog() {
+  const title = document.getElementById("title").value;
+  const content = document.getElementById("content").value;
+
+  const blog = document.createElement("div");
+  blog.innerHTML = `<h2>${title}</h2><p>${content}</p>`;
+
+  document.getElementById("blogs").prepend(blog);
+}
